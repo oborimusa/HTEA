@@ -1,360 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HTEA Osun 2027 - Hospitality & Tourism Expo & Awards</title>
-    <meta name="description" content="HTEA Osun 2027 - The ultimate HR solution and B2B Trade Expo for the hospitality industry. We certify, track, and replace staff. Featuring the HTEA Verified Platform & HospitalityRecruit.">
-    <link rel="icon" type="image/png" href="img/award-logo4.png">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* ===== GLOBAL RESET & OVERFLOW FIXES ===== */
-        * { margin: 0; padding: 0; box-sizing: border-box !important; }
-        html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
-        body { font-family: 'Inter', sans-serif; background: #f5f6f8; color: #2c3e50; line-height: 1.6; }
-        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; word-wrap: break-word; overflow-wrap: break-word; }
-        a { text-decoration: none; }
-        p, span, div { word-wrap: break-word; overflow-wrap: break-word; }
-        
-        /* ===== ANNOUNCEMENT & NAV ===== */
-        .announcement-bar { background: #D4AF37; color: #0b1f2a; text-align: center; padding: 12px 15px; font-weight: 800; font-size: 0.85rem; line-height: 1.4; width: 100%; }
-        
-        nav { background: #0b1f2a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 1000; width: 100%; }
-        .logo-link { display: flex; align-items: center; max-width: 80%; }
-        .logo-img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; flex-shrink: 0; }
-        .logo-text { display: flex; flex-direction: column; line-height: 1.1; margin-left: 8px; }
-        .brand-name { font-size: 1.3rem; font-weight: 800; color: #fff; }
-        .brand-name span { color: #D4AF37; }
-        .tagline { font-size: 0.5rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
-        
-        .hamburger { display: none; font-size: 1.8rem; cursor: pointer; color: #D4AF37; padding: 4px; }
-        .nav-links { display: flex; gap: 18px; align-items: center; }
-        .nav-links a { color: #fff; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
-        .nav-cta { background: #D4AF37; color: #0b1f2a !important; padding: 7px 16px; border-radius: 40px; font-weight: 700; }
-        
-        /* ===== HERO ===== */
-        .hero { background: linear-gradient(rgba(11,31,42,0.92), rgba(11,31,42,0.97)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center; color: #fff; padding: 60px 16px 40px; text-align: center; width: 100%; }
-        .hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 16px; line-height: 1.15; max-width: 850px; margin-left: auto; margin-right: auto; }
-        .hero h1 span { color: #D4AF37; }
-        .hero .hero-sub { font-size: 1.05rem; max-width: 800px; margin: 0 auto 18px; line-height: 1.8; color: #cbd5e1; }
-        .hero .hero-purpose { font-size: 0.95rem; max-width: 800px; margin: 18px auto; line-height: 1.7; color: #f1f5f9; background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 16px; text-align: left; }
-        .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-        .btn-primary { background: #D4AF37; color: #0b1f2a; padding: 14px 24px; border-radius: 50px; font-weight: 700; font-size: 0.95rem; display: inline-block; text-align: center; min-width: 160px; transition: 0.2s; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(212,175,55,0.4); }
-        .btn-outline { background: transparent; color: #fff; padding: 14px 24px; border: 2px solid #D4AF37; border-radius: 50px; font-weight: 700; font-size: 0.95rem; display: inline-block; text-align: center; min-width: 160px; transition: 0.2s; }
-        .btn-outline:hover { background: #D4AF37; color: #0b1f2a; }
-        
-        .hero-stats { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 16px 10px; margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; border: 1px solid rgba(212,175,55,0.2); max-width: 900px; margin-left: auto; margin-right: auto; width: 100%; }
-        .hero-stats div { text-align: center; }
-        .hero-stats strong { display: block; font-size: 1.5rem; font-weight: 800; color: #D4AF37; }
-        .hero-stats span { font-size: 0.7rem; color: #cbd5e1; line-height: 1.3; display: block; margin-top: 4px; }
-        
-        /* ===== ECOSYSTEM SECTION ===== */
-        .ecosystem-section { background: #0b1f2a; color: #fff; padding: 50px 16px; border-top: 3px solid #D4AF37; border-bottom: 3px solid #D4AF37; width: 100%; }
-        .ecosystem-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
-        .ecosystem-inner h2 { color: #D4AF37; font-size: 2rem; margin-bottom: 10px; }
-        .ecosystem-inner p.subtitle { color: #cbd5e1; font-size: 1rem; margin-bottom: 30px; }
-        
-        .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left; }
-        .eco-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 24px; position: relative; }
-        .eco-card .eco-num { position: absolute; top: -15px; left: 20px; background: #D4AF37; color: #0b1f2a; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; }
-        .eco-card h3 { color: #D4AF37; font-size: 1.2rem; margin-bottom: 12px; margin-top: 8px; }
-        .eco-card p { color: #cbd5e1; font-size: 0.9rem; line-height: 1.6; }
-        
-        /* ===== CURRENT EDITION ===== */
-        .current-edition { background: linear-gradient(135deg, #f8f9fa, #eef2f7); border-bottom: 1px solid #eef2f7; padding: 40px 16px; width: 100%; }
-        .current-edition-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-        .ce-left { flex: 1; min-width: 250px; }
-        .ce-label { display: inline-block; background: #0b1f2a; color: #D4AF37; font-weight: 700; font-size: 0.7rem; padding: 5px 12px; border-radius: 40px; text-transform: uppercase; margin-bottom: 10px; }
-        .ce-left h2 { color: #0b1f2a; font-size: 1.4rem; margin-bottom: 8px; line-height: 1.3; }
-        .ce-left p { color: #475569; font-size: 0.9rem; line-height: 1.6; }
-        .ce-right { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .ce-btn { background: #0b1f2a; color: #D4AF37; padding: 12px 20px; border-radius: 40px; font-weight: 700; font-size: 0.85rem; display: inline-block; white-space: nowrap; text-align: center; transition: 0.2s; }
-        .ce-btn:hover { background: #D4AF37; color: #0b1f2a; }
-        
-        /* ===== EXPERIENCE SECTION ===== */
-        .experience-section { background: #f5f6f8; padding: 40px 0; width: 100%; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; width: 100%; }
-        .section-title { text-align: center; font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; color: #0b1f2a; line-height: 1.3; }
-        .section-title span { color: #D4AF37; }
-        .section-subtitle { text-align: center; color: #64748b; margin-bottom: 30px; font-size: 0.95rem; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.6; padding: 0 10px; }
-        
-        .experience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .experience-card { background: #fff; border-radius: 16px; padding: 24px 18px; border: 1px solid #eef2f7; box-shadow: 0 4px 20px rgba(0,0,0,0.05); display: flex; flex-direction: column; width: 100%; }
-        .exp-icon { font-size: 2.5rem; margin-bottom: 12px; text-align: center; }
-        .experience-card h3 { font-size: 1.25rem; color: #0b1f2a; margin-bottom: 12px; text-align: center; line-height: 1.3; }
-        .experience-card p { font-size: 0.9rem; color: #475569; line-height: 1.7; margin-bottom: 18px; text-align: center; }
-        .exp-list { list-style: none; margin-top: auto; padding-top: 16px; border-top: 1px dashed #eef2f7; }
-        .exp-list li { padding: 6px 0 6px 20px; position: relative; font-size: 0.85rem; color: #2c3e50; line-height: 1.4; }
-        .exp-list li::before { content: "✓"; position: absolute; left: 0; color: #D4AF37; font-weight: 700; }
-        
-        /* ===== FOUNDER SECTION ===== */
-        .founder-wrapper { background: #fff; border-radius: 16px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #eef2f7; margin-bottom: 40px; width: 100%; margin-top: 30px; }
-        .founder-flex { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
-        .founder-left { flex: 1; min-width: 250px; }
-        .founder-right { flex: 1; min-width: 250px; background: #fffcf0; border: 1px solid #f5e6a3; border-radius: 12px; padding: 20px; }
-        
-        .drecot-badge { background: #0b1f2a; color: #D4AF37; display: block; padding: 14px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; margin-bottom: 16px; line-height: 1.5; width: 100%; text-align: center; white-space: normal; }
-        
-        /* ===== PRICING / SPONSOR ===== */
-        .sponsor-tiers { background: #0b1f2a; border-radius: 16px; padding: 30px 20px; color: #fff; margin-bottom: 40px; border: 2px solid #D4AF37; width: 100%; }
-        .sponsor-tiers h2 { text-align: center; font-size: 1.6rem; margin-bottom: 10px; line-height: 1.3; }
-        .sponsor-tiers h2 span { color: #D4AF37; }
-        .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
-        .tier-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 24px 16px; text-align: center; width: 100%; position: relative; display: flex; flex-direction: column; }
-        .tier-card.featured-gold { border: 2px solid #D4AF37; background: rgba(212,175,55,0.12); }
-        .tier-card h4 { color: #D4AF37; font-size: 1rem; margin-bottom: 6px; }
-        .tier-card .price { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
-        .tier-card p { color: #94a3b8; font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px; flex-grow: 1; }
-        .tier-label { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #D4AF37; color: #0b1f2a; font-size: 0.6rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
-        
-        .btn-tier { background: #D4AF37; color: #0b1f2a; padding: 10px; border-radius: 40px; font-weight: 700; font-size: 0.85rem; text-align: center; width: 100%; transition: 0.2s; }
-        .btn-tier:hover { background: #e6c04c; }
-        
-        /* ===== CONTACT & FOOTER ===== */
-        .contact-section { background: #fff; border-radius: 16px; padding: 30px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #eef2f7; text-align: center; width: 100%; }
-        .contact-details { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
-        .contact-item { display: flex; align-items: center; gap: 6px; background: #f8f9fa; padding: 10px 14px; border-radius: 40px; border: 1px solid #eef2f7; font-size: 0.85rem; word-break: break-all; font-weight: 600; }
-        
-        footer { background: #0b1f2a; color: #94a3b8; padding: 30px 16px 20px; text-align: center; margin-top: 40px; width: 100%; }
-        .wa-float { position: fixed; bottom: 85px; right: 16px; background: #25D366; color: #fff; padding: 12px 16px; border-radius: 50px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 15px rgba(37,211,102,0.4); z-index: 9999; font-size: 0.85rem; }
-        
-        /* ===== MOBILE RESPONSIVENESS ===== */
-        @media (max-width: 768px) {
-            .wa-float { bottom: 80px; right: 10px; padding: 10px 14px; font-size: 0.8rem; }
-            .hamburger { display: block; }
-            .nav-links { display: none; width: 100%; flex-direction: column; align-items: center; gap: 10px; padding: 16px 0; background: #0b1f2a; position: absolute; top: 68px; left: 0; z-index: 999; border-bottom: 2px solid #D4AF37; }
-            .nav-links.active { display: flex; }
-            .nav-links a { width: 100%; text-align: center; padding: 8px 0; font-size: 0.9rem; }
-            .nav-cta { width: 80%; text-align: center; }
-            
-            .hero { padding: 36px 14px 28px; }
-            .hero h1 { font-size: 1.7rem; line-height: 1.3; }
-            .hero-buttons { flex-direction: column; align-items: center; width: 100%; }
-            .btn-primary, .btn-outline { width: 100%; max-width: 280px; padding: 12px 20px; font-size: 0.9rem; }
-            
-            .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px 8px; }
-            .hero-stats strong { font-size: 1.3rem; }
-            
-            .eco-grid { grid-template-columns: 1fr; }
-            .current-edition-inner { flex-direction: column; text-align: center; }
-            .ce-right { justify-content: center; width: 100%; flex-direction: column; }
-            .ce-btn { width: 100%; max-width: 100%; }
-            
-            .experience-grid { grid-template-columns: 1fr; }
-            .founder-flex { flex-direction: column; gap: 16px; }
-            .founder-wrapper { padding: 16px 12px; }
-            .tier-grid { grid-template-columns: 1fr; }
-            .contact-details { flex-direction: column; align-items: center; gap: 8px; }
-            .contact-item { width: 100%; justify-content: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Hand Nigeria | HTEA Osun 2027 — Hospitality Skills Championship</title>
+<meta name="description" content="Golden Hand Nigeria is the national hospitality skills championship at HTEA Osun 2027. Live Cooking, Bed Making, Table Setting. Nov 12–13, 2027, Osun. Register your hotel or enter as a student.">
+
+<!-- FAVICON (Using the clean mark) -->
+<link rel="icon" type="image/png" href="img/golden-hand-mark.png">
+
+<!-- OPEN GRAPH / SOCIAL SHARING (Using the square logo) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hteang.com.ng/">
+<meta property="og:title" content="Golden Hand Nigeria | HTEA Osun 2027">
+<meta property="og:description" content="The National Hospitality Skills Championship. Nov 12–13, 2027. Register your hotel or enter as a student.">
+<meta property="og:image" content="https://hteang.com.ng/img/golden-hand-og.jpg">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0b1f2a;
+    --navy-deep:#07141b;
+    --navy-mid:#132e3b;
+    --navy-line:#2a4a5a;
+    --gold:#D4AF37;
+    --gold-soft:#e6c04c;
+    --white:#fff;
+    --gray:#cbd5e1;
+    --gray-dim:#94a3b8;
+    --paper:#f6f1e6;
+  }
+  html,body{overflow-x:hidden;width:100%;max-width:100vw}
+  body{background:var(--navy);color:#fff;line-height:1.6;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
+  a{text-decoration:none;color:inherit}
+  .gold{color:var(--gold)}
+  .container{max-width:1100px;margin:auto;padding:0 20px;width:100%}
+
+  /* ===== HEADER ===== */
+  header{background:var(--navy-deep);padding:12px 0;position:sticky;top:0;z-index:1000;border-bottom:2px solid var(--gold)}
+  header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:50px;height:50px;object-fit:contain}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .brand-name{font-family:'Playfair Display',serif;font-weight:800;font-size:1.4rem;color:#fff}
+  .brand-name span{color:var(--gold)}
+  .brand-tag{font-size:0.65rem;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;font-weight:700}
+  nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  nav a{color:#fff;font-weight:600;font-size:0.9rem;transition:.2s}
+  nav a:hover{color:var(--gold)}
+  .nav-cta{background:var(--gold);color:var(--navy)!important;padding:9px 20px;border-radius:40px;font-weight:800}
+  .nav-cta:hover{background:var(--gold-soft)}
+
+  /* ===== BUTTONS ===== */
+  .btn{background:var(--gold);color:var(--navy);padding:14px 28px;border-radius:40px;text-decoration:none;font-weight:800;display:inline-block;border:none;cursor:pointer;font-size:1rem;transition:.2s}
+  .btn:hover{background:var(--gold-soft);transform:translateY(-2px);box-shadow:0 6px 20px rgba(212,175,55,.35)}
+  .btn-outline{background:transparent;color:var(--gold);border:2px solid var(--gold);padding:12px 26px;border-radius:40px;text-decoration:none;font-weight:800;display:inline-block;font-size:1rem;transition:.2s}
+  .btn-outline:hover{background:var(--gold);color:var(--navy)}
+
+  /* ===== HERO ===== */
+  .hero{padding:60px 0 40px;text-align:center;background:radial-gradient(circle at top,var(--navy-mid),var(--navy));position:relative;overflow:hidden}
+  .hero .container{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;}
+  
+  /* The Horizontal Logo */
+  .hero-logo-img{max-width:600px;width:100%;height:auto;margin-bottom:30px;border-radius:12px;box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+  
+  .hero-badge{background:var(--gold);color:var(--navy);display:inline-block;padding:8px 18px;border-radius:30px;font-weight:900;letter-spacing:1px;font-size:13px;transform:rotate(-2deg);margin-bottom:24px;text-transform:uppercase}
+  
+  .hero-sub{max-width:760px;margin:0 auto 20px;font-size:1.15rem;color:var(--gray);line-height:1.8}
+  .hero-meta{font-weight:700;font-size:1rem;color:#fff;line-height:1.9;margin-bottom:28px}
+  .hero-meta .dot{color:var(--gold);margin:0 8px}
+  .hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+
+  /* ===== COUNTDOWN ===== */
+  .countdown{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .cd{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);color:#fff;padding:14px 18px;border-radius:12px;min-width:88px;text-align:center}
+  .cd b{font-size:1.8rem;display:block;color:var(--gold);font-family:'Playfair Display',serif;font-weight:800}
+  .cd span{font-size:.7rem;color:var(--gray-dim);text-transform:uppercase;letter-spacing:1px}
+  .countdown-caption{margin-top:14px;font-size:.85rem;color:var(--gray-dim)}
+
+  /* ===== SECTIONS ===== */
+  section{padding:70px 0}
+  .section-white{background:#fff;color:var(--navy)}
+  .section-light{background:var(--paper);color:var(--navy)}
+  h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:14px;font-weight:800}
+  h2.center{text-align:center}
+  p.center{text-align:center;max-width:750px;margin:0 auto;color:inherit;line-height:1.8}
+  .section-white p.center{color:#475569}
+  .section-light p.center{color:#475569}
+
+  /* ===== GRIDS & CARDS ===== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  .card{background:#fff;color:var(--navy);padding:28px 24px;border-radius:16px;border-top:5px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.08);display:flex;flex-direction:column}
+  .card h3{margin-bottom:10px;font-size:1.25rem;color:var(--navy)}
+  .card p{color:#475569;font-size:.95rem;line-height:1.7}
+  .card.dark{background:var(--navy-mid);color:#fff;border:1px solid var(--navy-line);border-top:5px solid var(--gold);box-shadow:none}
+  .card.dark h3{color:var(--gold)}
+  .card.dark p{color:var(--gray)}
+
+  .card .price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--navy);margin:12px 0}
+  .card .price small{font-size:.85rem;color:#64748b;font-family:'Inter',sans-serif;font-weight:600}
+  .card ul{list-style:none;margin:16px 0;flex-grow:1}
+  .card ul li{padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:.9rem;color:#334155}
+  .card.dark ul li{border-color:var(--navy-line);color:var(--gray)}
+  .card .btn{margin-top:12px;text-align:center;width:100%}
+
+  /* ===== GOLD BOX (Champion prize) ===== */
+  .gold-box{background:var(--gold);color:var(--navy);padding:32px 24px;border-radius:16px;text-align:center;margin-top:36px;box-shadow:0 10px 30px rgba(212,175,55,.3)}
+  .gold-box h3{font-size:clamp(1.4rem,3vw,1.8rem);color:var(--navy);margin-bottom:12px}
+  .gold-box p{color:var(--navy);font-size:1rem;line-height:1.8}
+  .gold-box b{font-weight:800}
+
+  /* ===== TWO-DAY STRIP ===== */
+  .day-strip{background:var(--navy);color:#fff;padding:28px 20px;border-radius:16px;margin-top:36px;border:1px solid rgba(212,175,55,.3)}
+  .day-strip p{text-align:center;margin:8px 0;font-size:1rem;line-height:1.8;color:var(--gray)}
+  .day-strip b{color:var(--gold);font-weight:800}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy-deep);padding:40px 0 24px;text-align:center;border-top:2px solid var(--gold)}
+  footer .brand-footer{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:8px}
+  footer .brand-footer span{color:var(--gold)}
+  footer .footer-tag{font-size:.8rem;color:var(--gold);letter-spacing:1px;margin-bottom:14px;line-height:1.5}
+  footer .footer-links{margin-top:16px;font-size:.85rem;color:var(--gray-dim);border-top:1px solid #1e293b;padding-top:16px;max-width:900px;margin-left:auto;margin-right:auto}
+  footer .footer-links a{color:var(--gold);font-weight:600;margin:0 4px}
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float{position:fixed;bottom:20px;right:16px;background:#25D366;color:#fff;padding:12px 16px;border-radius:50px;font-weight:700;text-decoration:none;box-shadow:0 4px 15px rgba(37,211,102,.4);z-index:9999;font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
+  .wa-float:hover{background:#1ebe5b}
+
+  /* ===== MOBILE ===== */
+  @media(max-width:800px){
+    .grid{grid-template-columns:1fr}
+    header .container{flex-direction:column;align-items:center;text-align:center}
+    .brand{flex-direction:column;text-align:center}
+    nav{gap:14px;justify-content:center}
+    nav a{font-size:.85rem}
+    .nav-cta{padding:8px 16px;font-size:.8rem}
+    section{padding:50px 0}
+    .hero{padding:40px 0 30px}
+    .countdown .cd{min-width:72px;padding:10px 12px}
+    .countdown .cd b{font-size:1.4rem}
+    .wa-float{bottom:80px;right:10px;padding:10px 14px;font-size:.8rem}
+  }
+</style>
 </head>
 <body>
 
-<div class="announcement-bar">✅ HTEA OSUN 2027: Hospitality & Tourism EXPO & AWARDS. We Don't Just Certify Staff. We Retain & Replace Them. Powered by HospitalityRecruit.</div>
-
-<nav>
-    <div class="logo">
-        <a href="index.html" class="logo-link">
-            <img src="img/award-logo4.png" alt="HTEA Logo" class="logo-img">
-            <div class="logo-text">
-                <span class="brand-name">HTE<span>A</span></span>
-                <span class="tagline">Hospitality &<br>Tourism Excellence<br>Awards</span>
-            </div>
-        </a>
-    </div>
-    <div class="hamburger" onclick="toggleMenu()">☰</div>
-    <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="hr-system.html">HR System</a>
-        <a href="program.html">The Program</a>
-        <a href="our-story.html">Our Story</a>
-        <a href="rules.html">Rules</a> 
-        <a href="vendors.html">Book A Stand</a> 
-        <a href="sponsor.html">Partners/Sponsors</a> 
-        <a href="register.html" class="nav-cta">Register Now</a>
-    </div>
-</nav>
-
-<header class="hero">
-    <div style="display:inline-block;background:rgba(212,175,55,0.15);border:1px solid #D4AF37;color:#D4AF37;padding:6px 14px;border-radius:30px;font-weight:800;font-size:0.7rem;letter-spacing:1px;margin-bottom:18px;text-transform:uppercase;">38 Years of Hospitality Excellence • Now Osun 2027</div>
-    
-    <h1>The <span>Expo</span> That Builds The Industry.<br>& The <span>Awards</span> That Celebrates It.</h1>
-    
-    <p class="hero-sub">For 38 years, I watched the "Train & Run" problem destroy hotel budgets. HTEA Osun 2027 is the solution. A 2-day B2B Trade Expo, a live skills challenge, and a black-tie awards gala. We <strong>certify</strong> your staff, <strong>retain</strong> them with tech, and <strong>replace</strong> them if they leave.</p>
-    
-    <div class="hero-purpose">
-        <strong style="color:#D4AF37; display:block; margin-bottom:8px; font-size:1.05rem;">The HTEA Ecosystem:</strong>
-        <ul style="list-style:none; color:#e2e8f0; font-size:0.95rem; line-height:1.8;">
-            <li>🏢 <strong>The Expo:</strong> A B2B Trade Exhibition and Food Fair. Meet the suppliers, banks, and vendors who power Osun's hotels.</li>
-            <li>🏆 <strong>The Awards:</strong> A Black-Tie Gala honoring the owners who built the industry.</li>
-            <li>📱 <strong>The Tech:</strong> Digital QR profiles and HospitalityRecruit to solve staff retention.</li>
-        </ul>
-    </div>
-    
-    <div class="hero-buttons">
-        <a href="#sponsor" class="btn-primary">Get The ₦150k Hotel Package →</a>
-        <a href="register.html" class="btn-outline">Student Registration (₦20k)</a>
-    </div>
-    
-    <div class="hero-stats">
-        <div><strong>2 Days</strong><span>Expo &<br>Gala Awards</span></div>
-        <div><strong>8</strong><span>Excellence Awards<br>For Owners</span></div>
-        <div><strong>1</strong><span>Top Hand Champion<br>Per State</span></div>
-        <div><strong>HR</strong><span>Staff Retention<br>& Replacement</span></div>
-    </div>
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <a href="index.html" class="brand">
+      <!-- Using the transparent mark -->
+      <img src="img/golden-hand-mark.png" alt="Golden Hand Nigeria Logo">
+      <div class="brand-text">
+        <span class="brand-name">GOLDEN HAND</span>
+        <span class="brand-tag">HTEA Osun 2027</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#golden-hand">The Challenge</a>
+      <a href="#packages">Register</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#contact">Contact</a>
+      <a href="#packages" class="nav-cta">Register Now</a>
+    </nav>
+  </div>
 </header>
 
-<!-- THE ECOSYSTEM SECTION -->
-<section class="ecosystem-section" id="ecosystem">
-    <div class="ecosystem-inner">
-        <h2>Why This Changes Everything</h2>
-        <p class="subtitle">You are not just buying an award. You are subscribing to a complete Talent Retention Safety Net and a B2B Trade Platform.</p>
-        
-        <div class="eco-grid">
-            <div class="eco-card">
-                <div class="eco-num">1</div>
-                <h3>The Expo (Day 1)</h3>
-                <p>The annual trade drive. Banks, POS companies, and suppliers set up stands to sell to hotel owners. Simultaneously, your staff competes in the Live Skills Challenge in front of 200+ GMs.</p>
-            </div>
-            <div class="eco-card">
-                <div class="eco-num">2</div>
-                <h3>Verified Platform (The Tech)</h3>
-                <p>Every staff gets a digital QR code. If they stay 6 months, you upgrade them to Gold. At 12 months, Platinum. They want to stay because the badge unlocks national jobs.</p>
-            </div>
-            <div class="eco-card">
-                <div class="eco-num">3</div>
-                <h3>HospitalityRecruit (The Agency)</h3>
-                <p>If the staff still leaves, their QR code is voided. But you don't lose. You log into HospitalityRecruit, and we instantly supply a pre-vetted, Level 1 replacement.</p>
-            </div>
-        </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <!-- Using the horizontal logo -->
+    <img src="img/golden-hand-hero.jpg" alt="Golden Hand Nigeria Championship" class="hero-logo-img">
+    
+    <div class="hero-badge">🏆 HTEA Osun 2027 • National Skills Championship</div>
+    
+    <p class="hero-sub">
+      The national hospitality skills championship. 20 contestants. Live on stage.
+      <strong>Who will be the Top Hand in Osun?</strong>
+    </p>
+    
+    <p class="hero-meta">
+      📅 Friday Nov 12 &amp; Saturday Nov 13, 2027 <span class="dot">•</span> Osun, Nigeria<br>
+      🔥 Live Cooking &nbsp;|&nbsp; 🛏️ Bed Making &nbsp;|&nbsp; 🍽️ Table Setting
+    </p>
+    
+    <div class="hero-buttons">
+      <a class="btn" href="#packages">Register Your Hotel — ₦150,000</a>
+      <a class="btn-outline" href="#packages">Register As Student — ₦20,000</a>
     </div>
+
+    <div class="countdown" id="countdown">
+      <div class="cd"><b id="d">--</b><span>Days</span></div>
+      <div class="cd"><b id="h">--</b><span>Hours</span></div>
+      <div class="cd"><b id="m">--</b><span>Minutes</span></div>
+      <div class="cd"><b id="s">--</b><span>Seconds</span></div>
+    </div>
+    <p class="countdown-caption">Countdown to Golden Hand Nigeria — Nov 12, 2027</p>
+  </div>
 </section>
 
-<section class="current-edition" id="program">
-    <div class="current-edition-inner">
-        <div class="ce-left">
-            <span class="ce-label">✅ THE BULLETPROOF PROGRAM</span>
-            <h2>Day 1: <span>The HTEA Trade Expo & Food Fair</span></h2>
-            <p><strong>Friday November 12, 10AM-4PM:</strong> Open to the public. B2B Exhibition stands for banks, suppliers, and tech companies. 20 Food Vendors. Simultaneously on the main stage, 20 contestants (Professionals & Students) compete in live cooking, bed making, and table setting.</p>
-            
-            <h2 style="margin-top:15px;">Day 2: <span>The Summit & Awards Gala</span></h2>
-            <p><strong>Saturday November 13, 6PM:</strong> Black-tie Gala. We honour 8 Hotel Owners with Excellence Awards. The Top 3 from each division return for a real-life Guest Scenario Q&A (30%). One single Champion is crowned the Face of Osun.</p>
-        </div>
-        <div class="ce-right">
-            <a href="vendors.html" class="ce-btn">Book A Stand →</a>
-        </div>
+<!-- ABOUT -->
+<section class="section-white" id="about">
+  <div class="container">
+    <h2 class="center">Why Golden Hand Nigeria?</h2>
+    <p class="center">
+      Osun hotels lose money every day from untrained staff — the <b>Train &amp; Run</b> problem.
+      Golden Hand Nigeria fixes it by testing real skills, certifying real people, and celebrating them live on stage.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>🏨 For Hotels</h3>
+        <p>Enter 3 staff, get 2 VIP Gala seats, digital QR profiles, and a replacement pool from HospitalityRecruit. If your staff wins, your hotel's name goes national.</p>
+      </div>
+      <div class="card">
+        <h3>🎓 For Students</h3>
+        <p>Compete live, get certified, build your QR portfolio, and get seen by hotel owners who are hiring right now.</p>
+      </div>
+      <div class="card">
+        <h3>🤝 For Sponsors</h3>
+        <p>Put your brand in front of 200+ hotel owners, GMs, students, and tourists for two days. Gold, Platinum &amp; Title packages available.</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<section class="experience-section">
-    <div class="container">
-        <div class="section-title">The Two-Day <span>Experience</span></div>
-        <div class="section-subtitle">A public trade exhibition, a live skills challenge, and a black-tie gala. Open to Hotel Professionals and Hospitality Students.</div>
-        
-        <div class="experience-grid">
-            <div class="experience-card">
-                <div class="exp-icon">🏢</div>
-                <h3>Trade Expo & Live Challenge</h3>
-                <p>B2B stands for suppliers, banks, and POS companies. 20 food vendors sell Osun delicacies. 20 contestants compete live on stage. It is public, it is exciting, and it is highly sponsored.</p>
-                <ul class="exp-list"><li>B2B Exhibition Stands</li><li>Food Vendors @ ₦20k</li><li>Live skills on the main stage</li><li>Judges score 70% for the Gala</li></ul>
-            </div>
-            
-            <div class="experience-card">
-                <div class="exp-icon">🏆</div>
-                <h3>Gala Night - Owners Awards</h3>
-                <p>For the owner who risked capital to create jobs. 8 Excellence Awards. No ranking, only recognition. Founding Supporters honored on stage.</p>
-                <ul class="exp-list"><li>8 Excellence Awards (Owners)</li><li>No shaming, only celebrating</li><li>Founding Partners on stage</li><li>Media coverage for your hotel</li></ul>
-            </div>
-            
-            <div class="experience-card" style="border:2px solid #D4AF37;">
-                <div class="exp-icon">👑</div>
-                <h3>Top Hand Final</h3>
-                <p>Top 3 Professionals and Top 3 Students come on stage for real-life scenario Q&A. One winner is crowned the Face of Osun. The certificate belongs to the hotel that sponsored them.</p>
-                <ul class="exp-list"><li>Real-world Q&A (Guest complaints, VIPs)</li><li>Champion: Trophy + ₦50k + National slot</li><li>Certificate: "Sponsored by [Hotel Name]"</li><li>Runners-up: Certificates only</li></ul>
-            </div>
-        </div>
+<!-- GOLDEN HAND (THE COMPETITION) -->
+<section id="golden-hand">
+  <div class="container">
+    <h2 class="center">👑 <span class="gold">THE GOLDEN HAND CHALLENGE</span></h2>
+    <p class="center">Not a beauty pageant. A skills battle. 20 contestants — professionals and students — compete live.</p>
+
+    <div class="grid">
+      <div class="card dark">
+        <h3>🔥 Live Cooking</h3>
+        <p>Speed, hygiene, taste &amp; presentation. Judged by professional chefs.</p>
+        <p style="margin-top:12px"><b class="gold">Winner:</b> Master Chef Hand</p>
+      </div>
+      <div class="card dark">
+        <h3>🛏️ Bed Making</h3>
+        <p>Speed, neatness &amp; 5-star hotel standard. Timed live on stage.</p>
+        <p style="margin-top:12px"><b class="gold">Winner:</b> Master of Housekeeping</p>
+      </div>
+      <div class="card dark">
+        <h3>🍽️ Table Setting</h3>
+        <p>Etiquette, precision &amp; guest-ready setup. Judged on real scenarios.</p>
+        <p style="margin-top:12px"><b class="gold">Winner:</b> Master of Service</p>
+      </div>
     </div>
+
+    <div class="gold-box">
+      <h3>🏆 GOLDEN HAND NIGERIA CHAMPION WINS</h3>
+      <p><b>Trophy + ₦50,000 + National Slot + Certificate Sponsored By Your Hotel Name</b></p>
+      <p style="margin-top:12px">Top 3 Professionals &amp; Top 3 Students return for a Real-Life Guest Scenario Q&amp;A Final.</p>
+    </div>
+
+    <div class="day-strip">
+      <p><b>DAY 1 — Friday, Nov 12:</b> Trade Expo &amp; Skills Challenge &nbsp;|&nbsp; 10AM – 4PM &nbsp;|&nbsp; Open to the public</p>
+      <p><b>DAY 2 — Saturday, Nov 13:</b> Summit &amp; Awards Gala &nbsp;|&nbsp; Black-tie evening</p>
+    </div>
+  </div>
 </section>
 
-<section class="container">
-    <div class="founder-wrapper" id="founder">
-        <div class="founder-flex">
-            <div class="founder-left">
-                <div class="drecot-badge">DRECOT CONSULTS RC 6904955 - 38 YEARS: LAGOS (GUARD) • JOS (EVENTS) • ILORIN (DGM) • NOW OSUN</div>
-                <h2 style="font-size:1.6rem;margin-bottom:12px;color:#0b1f2a;line-height:1.3;">A Corporate Platform With a <span style="color:#D4AF37;">Personal Story</span></h2>
-                <p style="color:#334155;font-size:0.9rem;line-height:1.7;margin-bottom:14px;">HTEA Osun 2027 is an initiative of <strong>Drecot Consults (RC: 6904955)</strong>. Our purpose is to celebrate owners and employees — the two pillars the industry forgets. My journey from Lagos to Jos to Ilorin taught me both sides.</p>
-            </div>
-            
-            <div class="founder-right">
-                <h4 style="color:#0b1f2a;font-size:1rem;margin-bottom:6px;">Founder's Note - Lagos • Jos • Ilorin</h4>
-                <p style="font-size:0.75rem;color:#D4AF37;font-weight:700;margin-bottom:12px;">38 YEARS FROM SECURITY GUARD TO DGM</p>
-                <p style="color:#334155;font-size:0.9rem;line-height:1.7;margin-bottom:10px;">"I started as a Security Guard in a Lagos hotel 38 years ago. In Jos, I worked as an Event Promoter. Later I rose to Admin/HR Officer, Manager, and eventually Deputy General Manager in Ilorin."</p>
-                <p style="color:#334155;font-size:0.9rem;line-height:1.7;margin-bottom:10px;">"For 38 years, hospitality fed my family. HTEA is my thank you to the owner who risks money and the staff who risks sleep."</p>
-                <p style="color:#0b1f2a;font-size:0.85rem;font-weight:700;margin-top:12px;">- Founder, HTEA Nigeria</p>
-            </div>
-        </div>
-    </div>
+<!-- PACKAGES -->
+<section class="section-light" id="packages">
+  <div class="container">
+    <h2 class="center">How To Enter</h2>
+    <p class="center">Choose your package. Limited slots — only 20 contestants.</p>
 
-    <div class="sponsor-tiers" id="sponsor">
-        <h2>Partnership & <span>Expo Packages</span></h2>
-        <p style="text-align:center;color:#94a3b8;font-size:0.85rem;line-height:1.5;">B2B access to Osun's top hotel owners. Sponsor the event, or subscribe to the HR package.</p>
-        
-        <div class="tier-grid">
-            <div class="tier-card">
-                <div class="tier-label">TITLE - GOVT / BIG BRAND</div>
-                <h4 style="margin-top:10px;">PLATINUM - HOST</h4><div class="price">₦2,000,000</div><p>Osun Govt / Big Brand. Opening speech. Premium Expo Stand. Hosts the national rollout journey to Abuja.</p>
-                <a href="sponsor.html" class="btn-tier">Become a Platinum Sponsor</a>
-            </div>
-            <div class="tier-card featured-gold">
-                <div class="tier-label">🔥 FOR CORPORATE BRANDS</div>
-                <h4 style="margin-top:10px;">GOLD - CATEGORY SPONSOR</h4><div class="price">₦500,000</div><p>Own one Owner Excellence Award. Present award on stage. Standard Expo Stand to sell to hotel decision-makers.</p>
-                <a href="sponsor.html" class="btn-tier" style="background:#fff;">Become a Gold Sponsor</a>
-            </div>
-            <div class="tier-card">
-                <div class="tier-label">FOR FOOD / SUPPLY BRANDS</div>
-                <h4 style="margin-top:10px;">SILVER - CHALLENGE SPONSOR</h4><div class="price">₦300,000</div><p>Sponsor the Top Hands Challenge. Logo on stage and aprons. Expo Stand to reach your target audience.</p>
-                <a href="sponsor.html" class="btn-tier">Become a Silver Sponsor</a>
-            </div>
-            <div class="tier-card" style="border:1px dashed #D4AF37; background: rgba(212,175,55,0.1);">
-                <div class="tier-label" style="background:#D4AF37; color:#0b1f2a;">FOR HOTELS - HR PACKAGE</div>
-                <h4 style="margin-top:10px; color:#D4AF37;">BRONZE - HOTEL RETENTION</h4><div class="price" style="color:#fff;">₦150,000</div><p>Enter 3 staff for certification. 2 VIP Gala seats. Digital QR profiles. Access to HospitalityRecruit replacement pool.</p>
-                <a href="hr-system.html" class="btn-tier">Get Hotel Package</a>
-            </div>
-            <div class="tier-card" style="border:1px dashed #25D366; background: rgba(37,211,102,0.1);">
-                <div class="tier-label" style="background:#25D366; color:#fff;">FOR STUDENTS / FREELANCERS</div>
-                <h4 style="margin-top:10px; color:#25D366;">STUDENT ENTRY</h4><div class="price" style="color:#fff;">₦20,000</div><p>Enter the Student Division. 1 Gala seat. Digital QR profile. Direct exposure to 50+ Hotel GMs.</p>
-                <a href="register.html" class="btn-tier" style="background:#25D366; color:#fff;">Register as Student</a>
-            </div>
-        </div>
+    <div class="grid">
+      <div class="card">
+        <h3>🏨 HOTEL PACKAGE</h3>
+        <div class="price">₦150,000 <small>/ 3 Staff</small></div>
+        <ul>
+          <li>✅ Enter 3 staff into Golden Hand Nigeria</li>
+          <li>✅ 2 VIP Gala seats</li>
+          <li>✅ Digital QR profiles for staff</li>
+          <li>✅ HospitalityRecruit replacement pool</li>
+          <li>✅ Certificate: "Sponsored by [Your Hotel Name]"</li>
+        </ul>
+        <a class="btn" href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20register%20my%20hotel%20for%20Golden%20Hand%20Nigeria%20(%E2%82%A6150%2C000)">Register Hotel →</a>
+      </div>
+      <div class="card">
+        <h3>🎓 STUDENT ENTRY</h3>
+        <div class="price">₦20,000 <small>/ 1 Student</small></div>
+        <ul>
+          <li>✅ Compete in 1 category</li>
+          <li>✅ Certificate of participation</li>
+          <li>✅ Digital QR portfolio</li>
+          <li>✅ Access to Expo Day 1</li>
+          <li>✅ Chance to win Golden Hand Nigeria</li>
+        </ul>
+        <a class="btn" href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20register%20as%20a%20student%20for%20Golden%20Hand%20Nigeria%20(%E2%82%A620%2C000)">Register As Student →</a>
+      </div>
+      <div class="card">
+        <h3>👀 VISITOR / EXPO PASS</h3>
+        <div class="price">FREE <small>Day 1</small></div>
+        <ul>
+          <li>✅ Watch the Skills Challenge live</li>
+          <li>✅ Meet hotels, schools &amp; vendors</li>
+          <li>✅ Taste, learn &amp; network</li>
+          <li>✅ Vote for your favourite</li>
+        </ul>
+        <a class="btn" href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20reserve%20a%20free%20Visitor%20pass%20for%20Golden%20Hand%20Nigeria">Save My Seat →</a>
+      </div>
     </div>
-
-    <div class="contact-section">
-        <h2 style="color:#0b1f2a; margin-bottom:10px;">Get In Touch</h2>
-        <p style="color:#475569;">Ready to partner with a national hospitality expo & awards platform?</p>
-        <div class="contact-details">
-            <div class="contact-item">📞 08127706378 / 08039661354</div>
-            <div class="contact-item">📧 drecotconsults@gmail.com</div>
-        </div>
-        <a href="https://wa.me/2348039661354?text=Hello%20HTEA%20I%20want%20to%20partner" class="btn-primary" style="max-width: 300px;">📱 Chat on WhatsApp</a>
-    </div>
+  </div>
 </section>
 
+<!-- SPONSORS -->
+<section id="sponsors">
+  <div class="container">
+    <h2 class="center">Become A Sponsor</h2>
+    <p class="center">Your brand in front of Osun's hospitality industry for two full days.</p>
+
+    <div class="grid">
+      <div class="card dark">
+        <h3>🥇 GOLD — ₦500,000</h3>
+        <p>Logo on stage, flyers &amp; social media. 2 Gala seats + Expo stand.</p>
+      </div>
+      <div class="card dark">
+        <h3>💎 PLATINUM — ₦2,000,000</h3>
+        <p>Co-presenting partner. Premium branding, speaking slot + 4 Gala seats.</p>
+      </div>
+      <div class="card dark">
+        <h3>👑 TITLE SPONSOR</h3>
+        <p>"Golden Hand Nigeria Powered by [Your Brand]" — full ownership of the naming.</p>
+        <p style="margin-top:12px"><a href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20discuss%20Title%20Sponsorship%20for%20Golden%20Hand%20Nigeria" class="gold" style="font-weight:700">Ask for Proposal →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-white" id="contact">
+  <div class="container" style="text-align:center">
+    <h2>📩 Secure Your Slot</h2>
+    <p class="center">Registration is open. Limited slots — 20 contestants only. Reach us directly on WhatsApp or email.</p>
+    <div style="margin:30px 0;font-size:1.05rem;line-height:2;color:var(--navy)">
+      <b>📞 08127706378 / 08039661354</b><br>
+      <b>📧 drecotconsults@gmail.com</b><br>
+      📍 Osun, Nigeria
+    </div>
+    <a class="btn" href="https://wa.me/2348039661354?text=Hello%20Golden%20Hand%20Nigeria%2C%20I%20want%20to%20register">Message on WhatsApp →</a>
+    <p style="margin-top:22px;font-size:.85rem;color:#64748b">Powered by HospitalityRecruit &amp; Drecot Consults RC 6904955</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-    <div style="font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Playfair Display',serif;">HTE<span style="color:#D4AF37;">A</span> OSUN 2027</div>
-    <div style="font-size:0.8rem;color:#D4AF37;letter-spacing:1px;margin-bottom:12px;line-height:1.4;">Expo & Awards.<br>Powered by HospitalityRecruit</div>
-    <div style="font-size:0.7rem;color:#64748b;border-top:1px solid #1e293b;padding-top:16px;max-width:900px;margin:0 auto;line-height:1.6;">
-        © 2026 Drecot Consults RC 6904955. All rights reserved.<br>
-        <a href="privacy.html" style="color:#D4AF37;">Privacy Policy</a> | 
-        <a href="terms.html" style="color:#D4AF37;">Terms of Service</a>
+  <div class="container">
+    <div class="brand-footer">GOLDEN HAND <span>NIGERIA</span></div>
+    <div class="footer-tag">HTEA Osun 2027 • National Skills Championship<br>Nov 12–13, 2027 • Osun, Nigeria</div>
+    <div class="footer-links">
+      © 2027 Drecot Consults RC 6904955. All rights reserved.<br>
+      <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="mailto:drecotconsults@gmail.com">Contact</a>
     </div>
+  </div>
 </footer>
 
-<a href="https://wa.me/2348039661354?text=Hello%20HTEA%20I%20want%20to%20partner" class="wa-float">💬 Partner With Us</a>
+<a href="https://wa.me/2348039661354?text=Hello%20Golden%20Hand%20Nigeria%2C%20I%20want%20to%20partner" class="wa-float">💬 Chat With Us</a>
 
 <script>
-    function toggleMenu() { document.getElementById("navLinks").classList.toggle("active"); }
+  // FIXED: Added +01:00 so it counts down to Nigeria time, not the user's local time.
+  const target = new Date("2027-11-12T10:00:00+01:00").getTime();
+  
+  function tick(){
+    const now = new Date().getTime();
+    const diff = target - now;
+    if(diff < 0){
+      document.getElementById('countdown').innerHTML = "<p style='color:#D4AF37;font-weight:800;font-size:1.2rem'>We are live! 🎉</p>";
+      return;
+    }
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m = Math.floor((diff%(1000*60*60))/(1000*60));
+    const s = Math.floor((diff%(1000*60))/1000);
+    document.getElementById('d').innerText = d;
+    document.getElementById('h').innerText = h;
+    document.getElementById('m').innerText = m;
+    document.getElementById('s').innerText = s;
+  }
+  tick(); setInterval(tick,1000);
 </script>
 </body>
-</html> 
+</html>
