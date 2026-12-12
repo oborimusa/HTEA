@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Golden Hand Nigeria | HTEA Osun 2027 — Hospitality Skills Championship</title>
-    <meta name="description" content="Golden Hand Nigeria is the national hospitality skills championship at HTEA Osun 2027. Live Cooking, Bed Making, Table Setting. Nov 12–13, 2027, Osun. Register your hotel or enter as a student.">
+    <meta name="description" content="Golden Hand Nigeria is the national hospitality skills championship at HTEA Osun 2027. Live Cooking, Bed Making, Table Setting, Front Office. Nov 12–13, 2027, Osun. Register your hotel, professional, or student.">
 
     <!-- FAVICON -->
-    <link rel="icon" type="image/png" href="img/IMG-20261210-WA7057.jpg">
+    <link rel="icon" type="image/png" href="https://hteang.com.ng/img/golden-hand-mark.png">
 
     <!-- OPEN GRAPH (WhatsApp / Facebook Sharing) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hteang.com.ng/">
     <meta property="og:title" content="Golden Hand Nigeria | HTEA Osun 2027">
-    <meta property="og:description" content="The National Hospitality Skills Championship. Nov 12–13, 2027. Register your hotel or enter as a student.">
-    <meta property="og:image" content="https://hteang.com.ng/img/IMG-20261210-WA9481.jpg">
-    <meta property="twitter:card" content="summary_large_image">
+    <meta property="og:description" content="The National Hospitality Skills Championship. Nov 12–13, 2027. Register your hotel or enter as a professional.">
+    <meta property="og:image" content="https://hteang.com.ng/img/golden-hand-og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,7 +116,8 @@
         .section-light p.center { color: #475569; }
 
         /* ===== GRIDS & CARDS ===== */
-        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+        /* Changed to 2 columns to fit the new 4-category structure */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
         .card { background: #fff; color: var(--navy); padding: 28px 24px; border-radius: 16px; border-top: 5px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,.08); display: flex; flex-direction: column; }
         .card h3 { margin-bottom: 10px; font-size: 1.25rem; color: var(--navy); }
         .card p { color: #475569; font-size: .95rem; line-height: 1.7; }
@@ -204,17 +205,15 @@
     <header>
         <div class="container">
             <a href="index.html" class="brand">
-                <img src="img/IMG-20261210-WA7057.jpg" alt="Golden Hand Nigeria Logo">
+                <img src="https://hteang.com.ng/img/golden-hand-mark.png" alt="Golden Hand Nigeria Logo">
                 <div class="brand-text">
                     <span class="brand-name">GOLDEN HAND</span>
                     <span class="brand-tag">HTEA Osun 2027</span>
                 </div>
             </a>
             
-            <!-- Hamburger for Mobile -->
             <div class="hamburger" onclick="toggleMenu()">☰</div>
             
-            <!-- Nav Links -->
             <div class="nav-links" id="navLinks">
                 <a href="#about">About</a>
                 <a href="#golden-hand">The Challenge</a>
@@ -229,8 +228,7 @@
     <!-- HERO -->
     <section class="hero">
         <div class="container">
-            <!-- Main Horizontal Logo -->
-            <img src="img/IMG-20261210-WA3570.jpg" alt="Golden Hand Nigeria Championship" class="hero-logo-img">
+            <img src="https://hteang.com.ng/img/golden-hand-hero.jpg" alt="Golden Hand Nigeria Championship" class="hero-logo-img">
             
             <div class="hero-badge">🏆 HTEA Osun 2027 • National Skills Championship</div>
             
@@ -241,15 +239,14 @@
             
             <p class="hero-meta">
                 📅 Friday Nov 12 &amp; Saturday Nov 13, 2027 <span class="dot">•</span> Osun, Nigeria<br>
-                🔥 Live Cooking &nbsp;|&nbsp; 🛏️ Bed Making &nbsp;|&nbsp; 🍽️ Table Setting
+                🔥 Cooking &nbsp;|&nbsp; 🛏️ Housekeeping &nbsp;|&nbsp; 🍽️ Service &nbsp;|&nbsp; 🛎️ Front Office
             </p>
             
             <div class="hero-buttons">
                 <a class="btn" href="#packages">Register Hotel — ₦150,000</a>
-                <a class="btn-outline" href="#packages">Register Student — ₦20,000</a>
+                <a class="btn-outline" href="#packages">Register Professional — ₦30,000</a>
             </div>
 
-            <!-- Countdown Timer -->
             <div class="countdown" id="countdown">
                 <div class="cd"><b id="d">--</b><span>Days</span></div>
                 <div class="cd"><b id="h">--</b><span>Hours</span></div>
@@ -274,6 +271,10 @@
                     <p>Enter 3 staff, get 2 VIP Gala seats, digital QR profiles, and a replacement pool from HospitalityRecruit. If your staff wins, your hotel's name goes national.</p>
                 </div>
                 <div class="card">
+                    <h3>👤 For Professionals</h3>
+                    <p>Freelancers and independent hotel workers can compete without a hotel sponsor. Prove your skill, get certified, and get hired by top hotel GMs watching live.</p>
+                </div>
+                <div class="card">
                     <h3>🎓 For Students</h3>
                     <p>Compete live, get certified, build your QR portfolio, and get seen by hotel owners who are hiring right now.</p>
                 </div>
@@ -289,7 +290,7 @@
     <section id="golden-hand">
         <div class="container">
             <h2 class="center">👑 <span class="gold">THE GOLDEN HAND CHALLENGE</span></h2>
-            <p class="center">Not a beauty pageant. A skills battle. 20 contestants — professionals and students — compete live.</p>
+            <p class="center">Not a beauty pageant. A skills battle. Contestants compete in their specialized department, then face a cross-department crisis scenario.</p>
 
             <div class="grid">
                 <div class="card dark">
@@ -307,12 +308,17 @@
                     <p>Etiquette, precision &amp; guest-ready setup. Judged on real scenarios.</p>
                     <p style="margin-top:12px"><b class="gold">Winner:</b> Master of Service</p>
                 </div>
+                <div class="card dark">
+                    <h3>🛎️ Front Office</h3>
+                    <p>Crisis management &amp; conflict resolution. Tested with live guest roleplays (angry VIPs, overbooking).</p>
+                    <p style="margin-top:12px"><b class="gold">Winner:</b> Master of Front Desk</p>
+                </div>
             </div>
 
             <div class="gold-box">
                 <h3>🏆 GOLDEN HAND NIGERIA CHAMPION WINS</h3>
                 <p><b>Trophy + ₦50,000 + National Slot + Certificate Sponsored By Your Hotel Name</b></p>
-                <p style="margin-top:12px">Top 3 Professionals &amp; Top 3 Students return for a Real-Life Guest Scenario Q&amp;A Final.</p>
+                <p style="margin-top:12px">Top 3 from each department return for a Real-Life Guest Scenario Q&amp;A Final (30% of total score) to prove they understand the whole hotel.</p>
             </div>
 
             <div class="day-strip">
@@ -329,6 +335,7 @@
             <p class="center">Choose your package. Limited slots — only 20 contestants.</p>
 
             <div class="grid">
+                <!-- Hotel Package -->
                 <div class="card">
                     <h3>🏨 HOTEL PACKAGE</h3>
                     <div class="price">₦150,000 <small>/ 3 Staff</small></div>
@@ -341,6 +348,22 @@
                     </ul>
                     <a class="btn" href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20register%20my%20hotel%20for%20Golden%20Hand%20Nigeria%20(%E2%82%A6150%2C000)">Register Hotel →</a>
                 </div>
+                
+                <!-- Individual Professional -->
+                <div class="card" style="border-top: 5px solid #25D366;">
+                    <h3>👤 INDIVIDUAL PRO</h3>
+                    <div class="price">₦30,000 <small>/ 1 Worker</small></div>
+                    <ul>
+                        <li>✅ Compete in 1 specialized category</li>
+                        <li>✅ No hotel sponsor required</li>
+                        <li>✅ Certificate of Participation</li>
+                        <li>✅ Digital QR portfolio</li>
+                        <li>✅ Direct exposure to 50+ Hotel GMs</li>
+                    </ul>
+                    <a class="btn" href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20register%20as%20an%20Individual%20Professional%20for%20Golden%20Hand%20Nigeria%20(%E2%82%A630%2C000)">Register Professional →</a>
+                </div>
+
+                <!-- Student Entry -->
                 <div class="card">
                     <h3>🎓 STUDENT ENTRY</h3>
                     <div class="price">₦20,000 <small>/ 1 Student</small></div>
@@ -353,6 +376,8 @@
                     </ul>
                     <a class="btn" href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20register%20as%20a%20student%20for%20Golden%20Hand%20Nigeria%20(%E2%82%A620%2C000)">Register As Student →</a>
                 </div>
+
+                <!-- Visitor Pass -->
                 <div class="card">
                     <h3>👀 VISITOR / EXPO PASS</h3>
                     <div class="price">FREE <small>Day 1</small></div>
@@ -383,7 +408,7 @@
                     <h3>💎 PLATINUM — ₦2,000,000</h3>
                     <p>Co-presenting partner. Premium branding, speaking slot + 4 Gala seats.</p>
                 </div>
-                <div class="card dark">
+                <div class="card dark" style="grid-column: span 2;">
                     <h3>👑 TITLE SPONSOR</h3>
                     <p>"Golden Hand Nigeria Powered by [Your Brand]" — full ownership of the naming.</p>
                     <p style="margin-top:12px"><a href="https://wa.me/2348039661354?text=Hello%20HTEA%2C%20I%20want%20to%20discuss%20Title%20Sponsorship%20for%20Golden%20Hand%20Nigeria" class="gold" style="font-weight:700">Ask for Proposal →</a></p>
@@ -422,12 +447,10 @@
     <a href="https://wa.me/2348039661354?text=Hello%20Golden%20Hand%20Nigeria%2C%20I%20want%20to%20partner" class="wa-float">💬 Chat With Us</a>
 
     <script>
-        // 1. Hamburger Menu Toggle (Works seamlessly on mobile)
         function toggleMenu() { 
             document.getElementById("navLinks").classList.toggle("active"); 
         }
 
-        // 2. Countdown Timer (Hardcoded to Nigeria WAT +01:00 to prevent timezone bugs)
         const target = new Date("2027-11-12T10:00:00+01:00").getTime();
         
         function tick(){
