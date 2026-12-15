@@ -8,19 +8,6 @@
     <link rel="icon" type="image/png" href="img/award-logo4.png">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-
-        :root {
-            --navy: #0b1f2a;
-            --navy-deep: #07141b;
-            --navy-mid: #132e3b;
-            --navy-line: #2a4a5a;
-            --gold: #D4AF37;
-            --gold-soft: #e6c04c;
-            --white: #fff;
-            --gray: #cbd5e1;
-            --gray-dim: #94a3b8;
-            --paper: #f6f1e6;
-        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #f5f6f8; color: #2c3e50; line-height: 1.6; }
         h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
@@ -28,12 +15,12 @@
 
         /* ===== NAVIGATION ===== */
         nav { background: #0b1f2a; color: #fff; padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand img { width: 50px; height: 50px; object-fit: contain; }
-        .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-        .brand-name { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.3rem; color: #fff; }
-        .brand-tag { font-size: 0.65rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; font-weight: 700; }
-        
+        .logo { display: flex; align-items: center; }
+        .logo-link { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { width: 60px; height: 60px; object-fit: contain; border-radius: 50%; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-name { font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+        .brand-name span { color: #D4AF37; }
         .tagline { font-size: 0.6rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 2px; }
         .hamburger { display: none; font-size: 2rem; cursor: pointer; color: #D4AF37; user-select: none; }
         .nav-links { display: flex; gap: 25px; align-items: center; }
@@ -119,15 +106,12 @@
         .roadmap-item h4 { font-size: 1.3rem; color: #0b1f2a; margin-bottom: 8px; }
         .roadmap-item p { color: #7f8c8d; font-size: 0.95rem; line-height: 1.8; }
 
-        css
-/* ===== GOLDEN HAND / NIGHATE ===== */
-.brand img { width: 50px; height: 50px; object-fit: contain; }
-
-.nighate-section { background: linear-gradient(135deg, #0b1f2a, #1e293b); color: #fff; border-radius: 16px; padding: 60px 40px; text-align: center; border-top: 4px solid #D4AF37; border-bottom: 4px solid #D4AF37; margin-bottom: 50px; }
-.nighate-section .crown { font-size: 3.5rem; margin-bottom: 12px; display: block; }
-.nighate-section h2 { font-size: 2.2rem; color: #D4AF37; margin-bottom: 16px; }
-.nighate-section p { color: #e2e8f0; font-size: 1.05rem; line-height: 1.9; max-width: 800px; margin: 0 auto 14px; }
-.nighate-section strong { color: #D4AF37; }
+        /* ===== GOLDEN HAND ===== */
+        .golden-hand-section { background: linear-gradient(135deg, #0b1f2a, #1e293b); color: #fff; border-radius: 16px; padding: 60px 40px; text-align: center; border-top: 4px solid #D4AF37; border-bottom: 4px solid #D4AF37; margin-bottom: 50px; }
+        .golden-hand-section .gh-image { width: 220px; max-width: 70%; height: auto; margin: 0 auto 20px; display: block; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+        .golden-hand-section h2 { font-size: 2.2rem; color: #D4AF37; margin-bottom: 16px; }
+        .golden-hand-section p { color: #e2e8f0; font-size: 1.05rem; line-height: 1.9; max-width: 800px; margin: 0 auto 14px; }
+        .golden-hand-section strong { color: #D4AF37; }
 
         /* ===== CTA ===== */
         .final-cta { background: #fff; border-radius: 16px; padding: 50px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #eef2f7; text-align: center; }
@@ -158,9 +142,10 @@
         .wa-float:hover { transform: scale(1.05); }
 
         @media (max-width: 768px) {
-            .intro-card, .rotation-section, .current-edition, .states-grid-section, .roadmap-section, .nighate-section, .final-cta { padding: 30px; }
+            .intro-card, .rotation-section, .current-edition, .states-grid-section, .roadmap-section, .golden-hand-section, .final-cta { padding: 30px; }
             .states-grid { grid-template-columns: 1fr 1fr; }
             .roadmap { padding-left: 30px; }
+            .golden-hand-section .gh-image { width: 160px; }
         }
     </style>
 </head>
@@ -168,13 +153,13 @@
 
 <nav>
     <div class="logo">
-        <a href="index.html" class="brand">
-                <img src="img/golden-hand-mark.png" alt="Golden Hand Nigeria Logo">
-                <div class="brand-text">
-                    <span class="brand-name">GOLDEN HAND</span>
-                    <span class="brand-tag">HTEA Osun 2027</span>
-                </div>
-            </a>
+        <a href="index.html" class="logo-link">
+            <img src="img/award-logo4.png" alt="HTEA Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="brand-name">HTE<span>A</span></span>
+                <span class="tagline">Hospitality &<br>Tourism Excellence<br>Awards</span>
+            </div>
+        </a>
     </div>
     <div class="hamburger" onclick="toggleMenu()">☰</div>
     <div class="nav-links" id="navLinks">
@@ -322,7 +307,7 @@
             <div class="roadmap-item">
                 <span class="rm-year">2027</span>
                 <h4>Osun State — The Maiden Edition</h4>
-                <p>HTEA launches in Osogbo. 18 award categories. The first Golden Hand winner. The platform's national debut.</p>
+                <p>HTEA launches in Osogbo. 8 award categories. The first Golden Hand winner. The platform's national debut.</p>
             </div>
 
             <div class="roadmap-item">
@@ -341,8 +326,8 @@
     </div>
 
     <!-- ===== GOLDEN HAND ===== -->
-    <div class="nighate-section">
-        <img src="img/golden-hand-mark.png" alt="Golden Hand Nigeria Logo">
+    <div class="golden-hand-section">
+        <img src="img/golden-hand-mark.png" alt="Golden Hand Nigeria" class="gh-image">
         <h2>Golden Hand</h2>
         <p>Every state edition produces one <strong>Golden Hand</strong> — the winner of the skills-based challenge. These winners converge at the national final, where one emerges as the <strong>national Golden Hand champion</strong>.</p>
         <p>One winner per state. One national champion. A national movement built on merit, not numbers.</p>
